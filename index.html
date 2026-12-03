@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Drift Check — Catch Silent Model Regressions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <div class="badge">100% Local · Zero Tracking · Open Source</div>
+        <h1>Prompt Drift Check</h1>
+        <p class="subtitle">Compare two model checkpoint outputs side-by-side and catch broken JSON, missing keys, type drift, and verbosity spikes before shipping.</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-json-drift" class="btn btn-ghost" type="button">JSON Drift Demo</button>
+        <button id="btn-clean-pass" class="btn btn-ghost" type="button">Clean Pass Demo</button>
+        <button id="btn-clear" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+    </header>
+
+    <section class="card rules-card">
+      <div class="rules-grid">
+        <label class="field">
+          <span class="field-label">Required JSON Keys (comma-separated)</span>
+          <input id="required-keys" type="text" value="product, price, currency, confidence" placeholder="e.g. summary, price, confidence" />
+        </label>
+        <div class="toggles-group">
+          <label class="chip">
+            <input id="opt-strict-json" type="checkbox" checked />
+            <span>Strict JSON (no markdown fences)</span>
+          </label>
+          <label class="chip">
+            <input id="opt-check-types" type="checkbox" checked />
+            <span>Check value types</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare-grid">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-label">Baseline Output (v1 / Expected)</span>
+        </div>
+        <textarea id="baseline-input" rows="10" placeholder="Paste baseline model output..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-label">New Checkpoint Output (v2 / Candidate)</span>
+        </div>
+        <textarea id="candidate-input" rows="10" placeholder="Paste new checkpoint output..."></textarea>
+      </div>
+    </section>
+
+    <section class="card results-card">
+      <div class="score-header">
+        <div>
+          <span class="card-label">Regression Verdict</span>
+          <div class="score-row">
+            <span id="score-value" class="score-value">100</span>
+            <span class="score-max">/ 100 compatibility</span>
+          </div>
+        </div>
+        <span id="status-pill" class="status-pill status-pass">NO DRIFT</span>
+      </div>
+      <ul id="checks-list" class="checks-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
